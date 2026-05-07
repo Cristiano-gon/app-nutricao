@@ -1,0 +1,32 @@
+{
+  "name": "Diario Nutricional",
+  "short_name": "Nutricao",
+  "description": "Diario nutricional com alimentos, receitas, metas, leitura de codigo de barras e acompanhamento de nutrientes.",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#18221d",
+  "theme_color": "#18221d",
+  "categories": ["health", "food", "lifestyle"],
+  "icons": [
+    {
+      "src": "icons/app-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

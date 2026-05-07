@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>App Nutrição</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#18221d" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Nutricao" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/app-icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/app-icon-192.png" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body class="dark-mode">
+    <header class="app-header">
+      <div class="header-user-info">
+        <div id="usuarioTopo" class="usuario-topo" hidden>
+          <div id="usuarioAvatar" class="usuario-avatar">U</div>
+          <img id="usuarioFotoTopo" class="usuario-foto" alt="" hidden />
+          <span id="usuarioNomeTopo"></span>
+        </div>
+      </div>
+
+      <div class="header-centro">
+        <h1>Diário Nutricional</h1>
+
+        <div class="topo-data">
+          <button id="btnDiaAnterior" class="btn-data-nav">‹</button>
+
+          <span id="dataHoje"></span>
+
+          <button id="btnProximoDia" class="btn-data-nav">›</button>
+        </div>
+      </div>
+
+      <div class="header-config-actions">
+
+  <button
+    type="button"
+    id="toggleTema"
+    class="btn-tema"
+    title="Alternar tema"
+  >
+    🌙
+  </button>
+
+  <button
+    type="button"
+    id="btnConfiguracoes"
+    class="btn-config"
+  >
+    Editar Informações
+  </button>
+
+</div>
+        </div>
+    </header>
+
+    <div class="main">
+      <div class="container metas-box">
+        <section class="metas-section">
+          <h2>Micronutrientes</h2>
+
+          <div class="nutrient-list micros-list">
+            <div class="nutrient-row">
+              <span>Fibra</span><strong><span id="fibra">0</span> g</strong
+              ><em><span id="meta-fibra">25</span> g</em>
+            </div>
+            <div class="nutrient-row">
+              <span>Cálcio</span><strong><span id="calcio">0</span> mg</strong
+              ><em><span id="meta-calcio">1000</span> mg</em>
+            </div>
+            <div class="nutrient-row">
+              <span>Magnésio</span
+              ><strong><span id="magnesio">0</span> mg</strong
+              ><em><span id="meta-magnesio">400</span> mg</em>
+            </div>
+            <div class="nutrient-row">
+              <span>Manganês</span
+              ><strong><span id="manganes">0</span> mg</strong
+              ><em><span id="meta-manganes">2.3</span> mg</em>
+            </div>
+            <div class="nutrient-row">
+              <span>Fósforo</span><strong><span id="fosforo">0</span> mg</strong
+              ><em><span id="meta-fosforo">700</span> mg</em>
+            </div>
+            <div class="nutrient-row">
+              <span>Ferro</span><strong><span id="ferro">0</span> mg</strong
+              ><em><span id="meta-ferro">18</span> mg</em>
+            </div>
+            <div class="nutrient-row">
+              <span>Sódio</span><strong><span id="sodio">0</span> mg</strong
+              ><em><span id="meta-sodio">2300</span> mg</em>
+            </div>
+            <div class="nutrient-row">
+              <span>Potássio</span
+              ><strong><span id="potassio">0</span> mg</strong
+              ><em><span id="meta-potassio">3500</span> mg</em>
+            </div>
+            <div class="nutrient-row">
+              <span>Cobre</span><strong><span id="cobre">0</span> mg</strong
+              ><em><span id="meta-cobre">0.9</span> mg</em>
+            </div>
+            <div class="nutrient-row">
+              <span>Zinco</span><strong><span id="zinco">0</span> mg</strong
+              ><em><span id="meta-zinco">11</span> mg</em>
+            </div>
+            <div class="nutrient-row">
+              <span>Tiamina</span><strong><span id="tiamina">0</span> mg</strong
+              ><em><span id="meta-tiamina">1.2</span> mg</em>
+            </div>
+            <div class="nutrient-row">
+              <span>Riboflavina</span
+              ><strong><span id="riboflavina">0</span> mg</strong
+              ><em><span id="meta-riboflavina">1.3</span> mg</em>
+            </div>
+            <div class="nutrient-row">
+              <span>Piridoxina</span
+              ><strong><span id="piridoxina">0</span> mg</strong
+              ><em><span id="meta-piridoxina">1.3</span> mg</em>
+            </div>
+            <div class="nutrient-row">
+              <span>Niacina</span><strong><span id="niacina">0</span> mg</strong
+              ><em><span id="meta-niacina">16</span> mg</em>
+            </div>
+            <div class="nutrient-row">
+              <span>Vitamina C</span
+              ><strong><span id="vitamina_c">0</span> mg</strong
+              ><em><span id="meta-vitamina_c">90</span> mg</em>
+            </div>
+            <div class="nutrient-row">
+              <span>Vitamina A</span
+              ><strong><span id="retinol">0</span> µg</strong
+              ><em><span id="meta-retinol">900</span> µg</em>
+            </div>
+            <div class="nutrient-row">
+              <span>Gord. Saturada</span
+              ><strong><span id="acidos_graxos_saturados">0</span> g</strong
+              ><em><span id="meta-acidos_graxos_saturados">20</span> g</em>
+            </div>
+            <div class="nutrient-row">
+              <span>Gord. Mono</span
+              ><strong
+                ><span id="acidos_graxos_monoinsaturados">0</span> g</strong
+              ><em>-</em>
+            </div>
+            <div class="nutrient-row">
+              <span>Gord. Poli</span
+              ><strong
+                ><span id="acidos_graxos_poliinsaturados">0</span> g</strong
+              ><em>-</em>
+            </div>
+            <div class="nutrient-row">
+              <span>Ômega 3</span><strong><span id="omega3">0</span> g</strong
+              ><em><span id="meta-omega3">1.6</span> g</em>
+            </div>
+            <div class="nutrient-row">
+              <span>Ômega 6</span><strong><span id="omega6">0</span> g</strong
+              ><em><span id="meta-omega6">17</span> g</em>
+            </div>
+            <div class="nutrient-row">
+              <span>Gord. Trans</span
+              ><strong><span id="gordura_trans">0</span> g</strong><em>0 g</em>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="container center">
+        <h2>Cadastro de alimentos / receitas</h2>
+
+        <form id="formAlimentos" class="formulario-alimentos">
+          <div class="form-group">
+            <label for="alimento">Alimento</label>
+            <div class="input-button-row">
+              <input
+                type="text"
+                id="alimento"
+                placeholder="Ex: banana"
+                autocomplete="off"
+              />
+              <button
+                type="button"
+                id="botaoAudio"
+                class="btn-secondary btn-icon"
+                data-action="voz-produto"
+                title="Falar alimento"
+              >
+                🎙️
+              </button>
+            </div>
+            <div id="sugestoes"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="quantidade">Quantidade</label>
+            <div class="input-button-row quantidade-row">
+              <input
+                type="number"
+                id="quantidade"
+                placeholder="0"
+                autocomplete="off"
+                step="0.1"
+              />
+              <button
+                type="button"
+                id="botaoAudioQuantidade"
+                class="btn-secondary btn-icon"
+                data-action="voz-quantidade"
+                title="Falar quantidade"
+              >
+                🎙️
+              </button>
+            </div>
+            <span class="quantidade-unidade" id="unidadeAtual">(g)</span>
+          </div>
+
+          <div class="form-group">
+            <label for="refeicao">Refeição</label>
+            <select id="refeicao">
+              <option value="">Selecione a refeição</option>
+              <option value="cafe_manha">Café da Manhã</option>
+              <option value="almoco">Almoço</option>
+              <option value="cafe_tarde">Café da Tarde</option>
+              <option value="jantar">Jantar</option>
+            </select>
+          </div>
+
+          <div class="barcode-buttons">
+            <button
+              type="button"
+              class="btn-secondary"
+              data-action="abrir-scanner"
+            >
+              📷 Código de barras
+            </button>
+            <button
+              type="button"
+              class="btn-secondary"
+              data-action="codigo-manual"
+            >
+              🔢 Código manual
+            </button>
+          </div>
+
+          <div class="form-buttons">
+  <button type="submit" class="btn-primary">
+    Adicionar Produto
+  </button>
+</div>
+
+<div class="form-group receitas-box">
+  <div class="receitas-topo">
+    <h3>Minhas receitas</h3>
+
+    <button type="button" id="btnNovaReceita">
+      + Nova receita
+    </button>
+  </div>
+
+  <select id="selectReceitas">
+    <option value="">Selecione uma receita</option>
+  </select>
+
+  <div class="receitas-acoes">
+    <button
+      type="button"
+      id="btnEditarReceita"
+      class="btn-secondary"
+      disabled
+    >
+      Editar
+    </button>
+
+    <button
+      type="button"
+      id="btnExcluirReceita"
+      class="btn-secondary btn-danger"
+      disabled
+    >
+      Excluir
+    </button>
+  </div>
+
+</div>
+
+<div id="audioStatus" class="audio-status"></div>
+        </form>
+
+        <div id="areaScanner" class="scanner-modal">
+          <div class="scanner-conteudo">
+            <button class="scanner-fechar" data-action="fechar-scanner">
+              X
+            </button>
+
+            <h2>Escanear código de barras</h2>
+
+            <div class="scanner-video-box">
+              <div id="videoScanner"></div>
+              <div class="scanner-mira"></div>
+            </div>
+
+            <div id="scannerStatus" class="scanner-status">
+              Aponte a câmera para o código de barras.
+            </div>
+
+            <div class="scanner-acoes">
+              <button class="btn-primary" data-action="fechar-scanner">
+                Fechar câmera
+              </button>
+              <button class="btn-secondary" data-action="codigo-manual">
+                Digitar código manualmente
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container right">
+        <h2>🍽️ Refeições Diárias</h2>
+
+        <div class="meal-box">
+          <h3>
+            ☕ Café da Manhã
+            <span class="meal-total" id="total-cafe_manha">0 kcal</span>
+          </h3>
+
+          <table id="lista" data-refeicao="cafe_manha">
+            <thead>
+              <tr>
+                <th>Kcal</th>
+                <th>Alimento</th>
+                <th>Quantidade / Macros</th>
+                <th>Excluir</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="meal-box meal-empty">
+          <h3>
+            🍛 Almoço <span class="meal-total" id="total-almoco">0 kcal</span>
+          </h3>
+          <table data-refeicao="almoco">
+            <thead>
+              <tr>
+                <th>Kcal</th>
+                <th>Alimento</th>
+                <th>Quantidade / Macros</th>
+                <th>Excluir</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="meal-box meal-empty">
+          <h3>
+            ☕ Café da Tarde
+            <span class="meal-total" id="total-cafe_tarde">0 kcal</span>
+          </h3>
+          <table data-refeicao="cafe_tarde">
+            <thead>
+              <tr>
+                <th>Kcal</th>
+                <th>Alimento</th>
+                <th>Quantidade / Macros</th>
+                <th>Excluir</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="meal-box meal-empty">
+          <h3>
+            🌙 Jantar <span class="meal-total" id="total-jantar">0 kcal</span>
+          </h3>
+          <table data-refeicao="jantar">
+            <thead>
+              <tr>
+                <th>Kcal</th>
+                <th>Alimento</th>
+                <th>Quantidade / Macros</th>
+                <th>Excluir</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="container macros-column">
+        <h2>Resumo do dia</h2>
+
+        <div class="resumo">
+          <div class="macro-meta-resumo">
+            Meta: <strong><span id="macro-meta-kcal">2000</span> kcal</strong>
+          </div>
+
+          <div class="calorias-consumidas-card">
+            <span class="calorias-label">Consumido</span>
+            <strong id="caloriasConsumidasResumo">0 kcal</strong>
+            <small id="caloriasMetaResumo">de 0 kcal</small>
+          </div>
+
+          <div class="grafico-box">
+            <canvas id="graficoMacros"></canvas>
+          </div>
+          <div class="macro-legenda-premium">
+            <span><i class="legenda-carb"></i> Carbo</span>
+            <span><i class="legenda-prot"></i> Prot</span>
+            <span><i class="legenda-gord"></i> Gord</span>
+          </div>
+
+          <h3 class="macros-subtitulo">Macronutrientes</h3>
+
+          <div class="macros resumo-linhas">
+            <div class="resumo-linha macro-carb">
+              <div class="resumo-linha-topo">
+                <span>Carboidratos</span>
+                <strong
+                  ><span id="carb">0</span> /
+                  <span id="macro-meta-carb">250</span> g</strong
+                >
+              </div>
+              <div class="resumo-barra"><span id="barraResumoCarb"></span></div>
+            </div>
+
+            <div class="resumo-linha macro-prot">
+              <div class="resumo-linha-topo">
+                <span>Proteínas</span>
+                <strong
+                  ><span id="prot">0</span> /
+                  <span id="macro-meta-prot">100</span> g</strong
+                >
+              </div>
+              <div class="resumo-barra"><span id="barraResumoProt"></span></div>
+            </div>
+
+            <div class="resumo-linha macro-gord">
+              <div class="resumo-linha-topo">
+                <span>Gorduras</span>
+                <strong
+                  ><span id="gord">0</span> /
+                  <span id="macro-meta-gord">70</span> g</strong
+                >
+              </div>
+              <div class="resumo-barra"><span id="barraResumoGord"></span></div>
+            </div>
+          </div>
+
+          <div class="avaliacao-rodape">
+            <h3>Avaliação:</h3>
+            <p id="avaliacaoTexto">-</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="modalNutricional" class="modal">
+      <div class="modal-conteudo">
+        <button class="fechar-modal" data-action="fechar-modal-nutricional">
+          X
+        </button>
+        <h2 id="modalNome"></h2>
+        <div id="modalTabela"></div>
+      </div>
+    </div>
+
+    <div id="modalEditarQuantidade" class="modal">
+      <div class="modal-conteudo modal-edicao-conteudo">
+        <button class="fechar-modal" data-action="fechar-modal-editar">
+          X
+        </button>
+        <h2>Editar quantidade</h2>
+        <p id="modalEditarNome" style="font-weight: 600; margin: 10px 0 16px">
+          Nome do item
+        </p>
+
+        <div class="form-group">
+          <label for="modalEditarQuantidadeInput">Quantidade</label>
+          <div class="input-button-row">
+            <input
+              type="number"
+              id="modalEditarQuantidadeInput"
+              min="0.1"
+              step="0.1"
+              placeholder="0"
+            />
+            <span id="modalEditarUnidade" class="modal-unidade">g</span>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn-primary" data-action="salvar-edicao-quantidade">
+            Salvar
+          </button>
+          <button
+            class="btn-secondary btn-cancel"
+            data-action="fechar-modal-editar"
+          >
+            Cancelar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="modalMacros" class="modal">
+      <div class="modal-conteudo modal-macros-conteudo">
+        <button class="fechar-modal" data-action="fechar-modal-macros">
+          X
+        </button>
+        <h2>Distribuição de Macronutrientes</h2>
+        <div class="macros-detalhes">
+          <div class="macro-item">
+            <div class="macro-label">Carboidratos</div>
+            <div class="macro-barra-grande">
+              <div class="macro-fill carb-fill" id="fillCarb"></div>
+            </div>
+            <div class="macro-valor">
+              <span id="pctCarb">0</span>% (<span id="gCarb">0</span>g)
+            </div>
+          </div>
+          <div class="macro-item">
+            <div class="macro-label">Proteínas</div>
+            <div class="macro-barra-grande">
+              <div class="macro-fill prot-fill" id="fillProt"></div>
+            </div>
+            <div class="macro-valor">
+              <span id="pctProt">0</span>% (<span id="gProt">0</span>g)
+            </div>
+          </div>
+          <div class="macro-item">
+            <div class="macro-label">Gorduras</div>
+            <div class="macro-barra-grande">
+              <div class="macro-fill gord-fill" id="fillGord"></div>
+            </div>
+            <div class="macro-valor">
+              <span id="pctGord">0</span>% (<span id="gGord">0</span>g)
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="modalCodigoManual" class="modal-codigo">
+      <div class="modal-codigo-conteudo">
+        <button class="scanner-fechar" data-action="fechar-modal-codigo">
+          X
+        </button>
+
+        <h2>Digitar código de barras</h2>
+
+        <p>Digite ou cole o código do produto:</p>
+
+        <input
+          type="text"
+          id="codigoManualInput"
+          placeholder="Ex: 7891000100103"
+          autocomplete="off"
+        />
+
+        <div class="scanner-acoes">
+          <button class="btn-primary" data-action="confirmar-codigo-manual">
+            Buscar produto
+          </button>
+
+          <button class="btn-secondary" data-action="fechar-modal-codigo">
+            Cancelar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="appDialog" class="app-dialog" role="dialog" aria-modal="true">
+      <div class="app-dialog-conteudo">
+        <h2 id="appDialogTitle">Aviso</h2>
+        <p id="appDialogMessage"></p>
+        <input id="appDialogInput" autocomplete="off" />
+        <div class="app-dialog-actions">
+          <button id="appDialogCancel" class="btn-secondary" type="button">
+            Cancelar
+          </button>
+          <button id="appDialogConfirm" class="btn-primary" type="button">
+            OK
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="modalConfiguracoes" class="modal">
+      <div class="modal-conteudo configuracoes-conteudo">
+        <button type="button" class="fechar-modal" id="fecharConfiguracoes">
+          X
+        </button>
+
+        <h2>Configurações pessoais</h2>
+        <p class="config-hint">
+          Este perfil fica salvo neste app e será carregado automaticamente ao
+          abrir o diário.
+        </p>
+
+        <form id="formConfiguracoes" class="config-form">
+          <div class="config-grid">
+            <label>
+              Nome
+              <input type="text" id="configNome" autocomplete="name" />
+            </label>
+
+            <label>
+              Foto
+              <input type="file" id="configFoto" accept="image/*" />
+            </label>
+
+            <label>
+              Sexo biológico
+              <select id="configSexo">
+                <option value="">Selecione</option>
+                <option value="feminino">Feminino</option>
+                <option value="masculino">Masculino</option>
+              </select>
+            </label>
+
+            <label>
+              Idade
+              <input
+                type="number"
+                id="configIdade"
+                min="19"
+                max="120"
+                step="1"
+              />
+            </label>
+
+            <label>
+              Altura (cm)
+              <input
+                type="number"
+                id="configAltura"
+                min="120"
+                max="230"
+                step="0.1"
+              />
+            </label>
+
+            <label>
+              Peso atual (kg)
+              <input
+                type="number"
+                id="configPeso"
+                min="30"
+                max="300"
+                step="0.1"
+              />
+            </label>
+
+            <label>
+              Atividade física
+              <select id="configAtividade">
+                <option value="">Selecione</option>
+                <option value="sedentario">Sedentário</option>
+                <option value="pouco_ativo">Pouco ativo</option>
+                <option value="ativo">Ativo</option>
+                <option value="muito_ativo">Muito ativo</option>
+              </select>
+            </label>
+
+            <div id="campoProteina" class="hidden config-wide">
+              <label>
+                Estratégia proteica
+
+                <select id="configProteina">
+                  <option value="padrao">Padrão</option>
+
+                  <option value="performance">Performance e recuperação</option>
+
+                  <option value="preservacao">Preservação muscular</option>
+
+                  <option value="hipertrofia">Hipertrofia</option>
+                </select>
+              </label>
+
+              <div class="descricao-proteina" id="descricaoProteina">
+                Proteína ajustada automaticamente.
+              </div>
+            </div>
+
+            <label>
+              Estratégia nutricional
+
+              <select id="configObjetivo">
+                <option value="">Selecione</option>
+
+                <option value="-0.30">Perder gordura rápido (-30%)</option>
+
+                <option value="-0.20">Perder gordura moderado (-20%)</option>
+
+                <option value="-0.10">Recomposição corporal (-10%)</option>
+
+                <option value="0">Manutenção (0%)</option>
+
+                <option value="0.10">Ganhar massa limpa (+10%)</option>
+
+                <option value="0.20">Bulking (+20%)</option>
+              </select>
+            </label>
+          </div>
+
+          <div id="configResultado" class="config-resultado"></div>
+
+          <div class="config-actions">
+            <button type="submit" class="btn-primary">
+              Salvar / atualizar usuário
+            </button>
+            <button
+              type="button"
+              id="btnLimparConfiguracoes"
+              class="btn-secondary"
+            >
+              Novo usuário
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="modalReceita" class="modal hidden">
+      <div class="modal-conteudo">
+        <button type="button" class="fechar-modal" id="fecharModalReceita">
+          X
+        </button>
+
+        <h2 id="tituloModalReceita">Nova Receita</h2>
+
+        <div class="receita-modal-grid">
+          <div class="receita-editor">
+
+<input type="text" id="nomeReceita" placeholder="Nome da receita" />
+
+<div class="campo-receita-autocomplete">
+  <div class="input-button-row">
+    <input
+      type="text"
+      id="alimentoReceita"
+      placeholder="Ingrediente"
+      autocomplete="off"
+    />
+
+    <button
+      type="button"
+      id="botaoAudioIngredienteReceita"
+      class="btn-secondary btn-icon"
+      data-action="voz-ingrediente-receita"
+      title="Falar ingrediente"
+    >
+      🎙️
+    </button>
+  </div>
+
+  <div id="sugestoesReceita" class="sugestoes"></div>
+</div>
+
+        <div class="input-button-row quantidade-row">
+          <input
+            type="number"
+            id="quantidadeReceita"
+            placeholder="Quantidade (g)"
+            step="0.1"
+            min="0.1"
+          />
+          <button
+            type="button"
+            id="botaoAudioQuantidadeReceita"
+            class="btn-secondary btn-icon"
+            data-action="voz-quantidade-receita"
+            title="Falar quantidade"
+          >
+            🎙️
+          </button>
+        </div>
+
+        <div class="barcode-buttons">
+          <button
+            type="button"
+            class="btn-secondary"
+            data-action="abrir-scanner"
+          >
+            📷 Código de barras
+          </button>
+          <button
+            type="button"
+            class="btn-secondary"
+            data-action="codigo-manual"
+          >
+            🔢 Código manual
+          </button>
+        </div>
+
+        <button type="button" class="btn-primary" id="btnAdicionarIngrediente">
+          Adicionar ingrediente
+        </button>
+
+        <div id="listaIngredientes"></div>
+
+            <div class="receita-uso-box">
+              <label for="quantidadeUsoReceita">Porcao para adicionar no diario</label>
+              <div class="receita-uso-row">
+                <input
+                  type="number"
+                  id="quantidadeUsoReceita"
+                  placeholder="Ex: 100"
+                  step="0.1"
+                  min="0.1"
+                />
+                <span>g</span>
+              </div>
+            </div>
+
+            <div class="receita-modal-actions">
+              <button type="button" class="btn-primary" id="btnSalvarReceita">
+                Salvar receita
+              </button>
+              <button type="button" class="btn-secondary" id="btnSalvarUsarReceita">
+                Salvar e usar porcao
+              </button>
+            </div>
+          </div>
+
+          <aside class="receita-tabela-card" aria-live="polite">
+            <div class="receita-tabela-titulo">
+              <strong>Informacao nutricional</strong>
+              <span id="porcaoTabelaReceita">Porcao: 0 g</span>
+            </div>
+            <div id="totaisReceita"></div>
+          </aside>
+        </div>
+
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <script type="module" src="js/app.js?v=20260507-40"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("sw.js").catch((erro) => {
+            console.warn("Service worker nao registrado:", erro);
+          });
+        });
+      }
+    </script>
+  </body>
+</html>
